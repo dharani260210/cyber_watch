@@ -1,0 +1,778 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CyberWatch — Real-Time Cyber Threat Intelligence</title>
+  <meta name="description" content="Monitor real-time cyber attacks, understand why cybersecurity matters, and learn how to protect yourself from the latest digital threats." />
+  <meta name="keywords" content="cybersecurity, real-time cyberattacks, ransomware, phishing, DDoS, CVE, threat intelligence" />
+  <meta property="og:title" content="CyberWatch — Real-Time Cyber Threat Intelligence" />
+  <meta property="og:description" content="Live cyber attack feed, threat encyclopedia, and safety guides — all in one place." />
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+</head>
+<body>
+
+<!-- ═══════════════════ NAVBAR ═══════════════════ -->
+<nav id="navbar">
+  <div class="container">
+    <a href="#hero" class="nav-logo" id="nav-logo">
+      <div class="shield-icon">🛡</div>
+      CYBERWATCH
+    </a>
+    <ul class="nav-links">
+      <li><a href="#live-feed">Live Feed</a></li>
+      <li><a href="#why-cyber">Why It Matters</a></li>
+      <li><a href="#threats">Threats</a></li>
+      <li><a href="#safety">Stay Safe</a></li>
+      <li><a href="#news">News</a></li>
+      <li><a href="#timeline">Timeline</a></li>
+    </ul>
+    <div class="nav-live">
+      <div class="pulse-dot"></div>
+      MONITORING LIVE
+    </div>
+  </div>
+</nav>
+
+<!-- ═══════════════════ HERO ═══════════════════ -->
+<section id="hero">
+  <canvas id="matrix-canvas"></canvas>
+  <div class="hero-noise"></div>
+  <div class="container">
+    <div class="hero-content">
+      <div class="hero-badge">
+        <div class="pulse-dot"></div>
+        Real-Time Threat Intelligence Dashboard
+      </div>
+      <h1 class="hero-title">
+        The World Is<br>
+        <span class="glitch-text danger" data-text="Under Attack">Under Attack</span><br>
+        <span class="highlight">Are You Protected?</span>
+      </h1>
+      <p class="hero-subtitle">
+        A cyberattack occurs every <strong style="color:var(--red)">39 seconds</strong>. Hackers don't rest — but now you can watch them in real time, understand their tactics, and fight back with knowledge.
+      </p>
+      <div class="hero-actions">
+        <a href="#live-feed" class="btn-primary" id="cta-feed">
+          <i class="fas fa-satellite-dish"></i>
+          View Live Attacks
+        </a>
+        <a href="#why-cyber" class="btn-outline" id="cta-why">
+          <i class="fas fa-book-open"></i>
+          Why It Matters
+        </a>
+      </div>
+      <div class="hero-stats">
+        <div class="hero-stat-item">
+          <div class="hero-stat-value" id="hero-attacks-today">0</div>
+          <div class="hero-stat-label">Attacks Today</div>
+        </div>
+        <div class="hero-stat-item">
+          <div class="hero-stat-value" id="hero-per-sec">39s</div>
+          <div class="hero-stat-label">Attack Interval</div>
+        </div>
+        <div class="hero-stat-item">
+          <div class="hero-stat-value">$4.45M</div>
+          <div class="hero-stat-label">Avg. Breach Cost</div>
+        </div>
+        <div class="hero-stat-item">
+          <div class="hero-stat-value">3.5B</div>
+          <div class="hero-stat-label">Records Leaked/yr</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════ TICKER ═══════════════════ -->
+<div id="ticker-bar">
+  <div class="ticker-track" id="ticker-track">
+    <!-- Populated by JS -->
+  </div>
+</div>
+
+<!-- ═══════════════════ LIVE FEED ═══════════════════ -->
+<section id="live-feed" class="section">
+  <div class="container">
+    <div class="section-label"><i class="fas fa-satellite-dish"></i> Real-Time Monitor</div>
+    <h2 class="section-title glow-text">Live Attack Feed</h2>
+    <p class="section-subtitle">Monitoring global cyber threats as they happen. Data sourced from threat intelligence networks and security databases.</p>
+
+    <div class="feed-layout">
+      <!-- Main feed -->
+      <div class="feed-panel">
+        <div class="feed-header">
+          <div class="feed-title">
+            <div class="pulse-dot"></div>
+            Incoming Threats
+          </div>
+          <div class="feed-count-badge" id="feed-count-badge">Loading...</div>
+        </div>
+        <div id="attack-list">
+          <div style="padding:40px; text-align:center; color:var(--text-secondary); font-family:var(--font-mono); font-size:0.85rem;">
+            <i class="fas fa-circle-notch fa-spin" style="color:var(--green);margin-right:8px;"></i>
+            Connecting to threat feeds...
+          </div>
+        </div>
+      </div>
+
+      <!-- Sidebar -->
+      <div class="feed-sidebar">
+        <div class="stat-card">
+          <div class="stat-card-title"><i class="fas fa-bolt"></i> Attacks Today</div>
+          <div class="big-counter red" id="sidebar-attacks">0</div>
+          <div class="counter-sublabel">Globally detected</div>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-card-title"><i class="fas fa-chart-bar"></i> By Attack Type</div>
+          <div class="attack-type-bars" id="type-bars">
+            <div class="atb-row">
+              <div class="atb-label"><span>Ransomware</span><span id="pct-ransomware">0%</span></div>
+              <div class="atb-track"><div class="atb-fill" style="background:var(--red);width:0%" id="bar-ransomware"></div></div>
+            </div>
+            <div class="atb-row">
+              <div class="atb-label"><span>Phishing</span><span id="pct-phishing">0%</span></div>
+              <div class="atb-track"><div class="atb-fill" style="background:var(--orange);width:0%" id="bar-phishing"></div></div>
+            </div>
+            <div class="atb-row">
+              <div class="atb-label"><span>DDoS</span><span id="pct-ddos">0%</span></div>
+              <div class="atb-track"><div class="atb-fill" style="background:var(--blue);width:0%" id="bar-ddos"></div></div>
+            </div>
+            <div class="atb-row">
+              <div class="atb-label"><span>Malware</span><span id="pct-malware">0%</span></div>
+              <div class="atb-track"><div class="atb-fill" style="background:var(--purple);width:0%" id="bar-malware"></div></div>
+            </div>
+            <div class="atb-row">
+              <div class="atb-label"><span>Brute Force</span><span id="pct-brute">0%</span></div>
+              <div class="atb-track"><div class="atb-fill" style="background:var(--green);width:0%" id="bar-brute"></div></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-card-title"><i class="fas fa-shield-virus"></i> Active CVEs</div>
+          <div class="big-counter" id="sidebar-cves">—</div>
+          <div class="counter-sublabel">Known exploited vulnerabilities</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════ WORLD MAP + STATS ═══════════════════ -->
+<section id="threat-map" class="section">
+  <div class="container">
+    <div class="section-label"><i class="fas fa-globe"></i> Global Overview</div>
+    <h2 class="section-title">Threat Landscape</h2>
+    <p class="section-subtitle">Where attacks originate and the scale of the global cybersecurity challenge.</p>
+
+    <div class="map-container animate-on-scroll">
+      <svg id="world-svg" viewBox="0 0 1000 500" xmlns="http://www.w3.org/2000/svg">
+        <!-- Simplified world map paths -->
+        <rect width="1000" height="500" fill="none"/>
+        <!-- Grid lines -->
+        <g stroke="rgba(0,255,136,0.06)" stroke-width="0.5">
+          <line x1="0" y1="125" x2="1000" y2="125"/>
+          <line x1="0" y1="250" x2="1000" y2="250"/>
+          <line x1="0" y1="375" x2="1000" y2="375"/>
+          <line x1="250" y1="0" x2="250" y2="500"/>
+          <line x1="500" y1="0" x2="500" y2="500"/>
+          <line x1="750" y1="0" x2="750" y2="500"/>
+        </g>
+        <!-- North America -->
+        <path d="M 80,80 L 200,60 L 230,80 L 220,130 L 190,180 L 170,220 L 140,230 L 110,200 L 85,170 L 70,130 Z" fill="rgba(0,212,255,0.12)" stroke="rgba(0,212,255,0.3)" stroke-width="1.2"/>
+        <!-- Central America -->
+        <path d="M 140,230 L 170,240 L 175,260 L 155,265 L 140,250 Z" fill="rgba(0,212,255,0.1)" stroke="rgba(0,212,255,0.2)" stroke-width="1"/>
+        <!-- South America -->
+        <path d="M 150,280 L 200,270 L 230,290 L 240,350 L 220,420 L 190,440 L 160,430 L 140,390 L 130,340 L 140,300 Z" fill="rgba(0,212,255,0.1)" stroke="rgba(0,212,255,0.2)" stroke-width="1.2"/>
+        <!-- Europe -->
+        <path d="M 420,60 L 480,50 L 510,70 L 520,100 L 500,130 L 470,140 L 440,130 L 415,110 L 410,85 Z" fill="rgba(168,85,247,0.15)" stroke="rgba(168,85,247,0.35)" stroke-width="1.2"/>
+        <!-- UK -->
+        <path d="M 400,65 L 415,60 L 420,80 L 408,90 L 400,78 Z" fill="rgba(168,85,247,0.15)" stroke="rgba(168,85,247,0.3)" stroke-width="1"/>
+        <!-- Scandinavia -->
+        <path d="M 450,30 L 470,20 L 490,40 L 480,70 L 460,65 L 445,50 Z" fill="rgba(0,255,136,0.1)" stroke="rgba(0,255,136,0.2)" stroke-width="1"/>
+        <!-- Russia -->
+        <path d="M 490,40 L 700,20 L 750,60 L 760,100 L 730,120 L 660,140 L 580,130 L 520,120 L 490,90 Z" fill="rgba(255,51,85,0.1)" stroke="rgba(255,51,85,0.25)" stroke-width="1.2"/>
+        <!-- Middle East -->
+        <path d="M 520,150 L 570,140 L 600,160 L 590,200 L 560,210 L 530,200 L 515,175 Z" fill="rgba(255,149,0,0.12)" stroke="rgba(255,149,0,0.25)" stroke-width="1"/>
+        <!-- Africa -->
+        <path d="M 430,160 L 500,150 L 520,160 L 540,210 L 530,290 L 510,360 L 490,390 L 460,400 L 430,380 L 410,330 L 400,270 L 405,210 L 415,175 Z" fill="rgba(0,255,136,0.08)" stroke="rgba(0,255,136,0.18)" stroke-width="1.2"/>
+        <!-- India -->
+        <path d="M 600,160 L 650,155 L 670,180 L 660,230 L 640,260 L 620,255 L 600,230 L 590,195 Z" fill="rgba(255,149,0,0.12)" stroke="rgba(255,149,0,0.25)" stroke-width="1"/>
+        <!-- China -->
+        <path d="M 670,80 L 760,70 L 790,90 L 800,130 L 770,160 L 720,165 L 680,155 L 655,130 L 650,100 Z" fill="rgba(255,51,85,0.15)" stroke="rgba(255,51,85,0.3)" stroke-width="1.2"/>
+        <!-- Southeast Asia -->
+        <path d="M 730,170 L 780,165 L 800,190 L 790,220 L 760,230 L 730,215 L 715,195 Z" fill="rgba(0,212,255,0.1)" stroke="rgba(0,212,255,0.2)" stroke-width="1"/>
+        <!-- Japan/Korea -->
+        <path d="M 800,100 L 820,90 L 835,110 L 825,135 L 805,130 L 795,115 Z" fill="rgba(168,85,247,0.2)" stroke="rgba(168,85,247,0.4)" stroke-width="1"/>
+        <!-- Australia -->
+        <path d="M 760,300 L 840,285 L 880,300 L 890,360 L 860,400 L 800,410 L 760,390 L 745,350 L 750,320 Z" fill="rgba(0,212,255,0.1)" stroke="rgba(0,212,255,0.2)" stroke-width="1.2"/>
+
+        <!-- Attack dots will be injected here by JS -->
+        <g id="attack-dots"></g>
+
+        <!-- Legend -->
+        <g transform="translate(20,450)">
+          <rect width="10" height="10" rx="2" fill="rgba(255,51,85,0.5)" x="0"/>
+          <text x="14" y="9" font-size="9" fill="#8892a4" font-family="monospace">High Activity</text>
+          <rect width="10" height="10" rx="2" fill="rgba(255,149,0,0.5)" x="100"/>
+          <text x="114" y="9" font-size="9" fill="#8892a4" font-family="monospace">Medium</text>
+          <rect width="10" height="10" rx="2" fill="rgba(0,255,136,0.5)" x="180"/>
+          <text x="194" y="9" font-size="9" fill="#8892a4" font-family="monospace">Active</text>
+        </g>
+      </svg>
+    </div>
+
+    <div class="stat-cards-grid">
+      <div class="stat-mini-card animate-on-scroll">
+        <div class="smc-icon">⚡</div>
+        <div class="smc-val red" id="stat-today"></div>
+        <div class="smc-label">Attacks Today</div>
+      </div>
+      <div class="stat-mini-card animate-on-scroll">
+        <div class="smc-icon">💸</div>
+        <div class="smc-val orange">$4.45M</div>
+        <div class="smc-label">Avg Breach Cost</div>
+      </div>
+      <div class="stat-mini-card animate-on-scroll">
+        <div class="smc-icon">📧</div>
+        <div class="smc-val blue" id="stat-phish"></div>
+        <div class="smc-label">Phishing Emails/Day</div>
+      </div>
+      <div class="stat-mini-card animate-on-scroll">
+        <div class="smc-icon">🔓</div>
+        <div class="smc-val" id="stat-records"></div>
+        <div class="smc-label">Records Exposed/Day</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════ WHY CYBERSECURITY ═══════════════════ -->
+<section id="why-cyber" class="section">
+  <div class="container">
+    <div class="section-label"><i class="fas fa-question-circle"></i> The Core Question</div>
+    <h2 class="section-title glow-text">Why Cybersecurity Matters</h2>
+    <p class="section-subtitle">In a fully connected world, cyberattacks threaten not just data — but lives, economies, and national security.</p>
+
+    <div class="why-grid">
+      <div class="why-card animate-on-scroll">
+        <div class="why-icon">💰</div>
+        <div class="why-card-title">Massive Financial Damage</div>
+        <p class="why-card-text">Cybercrime costs the global economy over <strong>$8 trillion annually</strong> — more than the GDP of entire nations. Ransomware alone caused $20B+ in damages in 2023, crippling businesses from small shops to Fortune 500 companies.</p>
+        <div class="why-stat">💸 $8 Trillion/Year Global Cost</div>
+      </div>
+
+      <div class="why-card animate-on-scroll">
+        <div class="why-icon">🏥</div>
+        <div class="why-card-title">Critical Infrastructure at Risk</div>
+        <p class="why-card-text">Hospitals, power grids, water systems, and financial networks are constant targets. The 2021 Colonial Pipeline attack shut down fuel supplies across the US East Coast. A hospital ransomware attack can literally cost lives.</p>
+        <div class="why-stat">⚡ 40% of Critical Infra Attacked</div>
+      </div>
+
+      <div class="why-card animate-on-scroll">
+        <div class="why-icon">🆔</div>
+        <div class="why-card-title">Personal Identity Theft</div>
+        <p class="why-card-text">Over <strong>15 million Americans</strong> fall victim to identity theft each year. Stolen credentials, social security numbers, and financial data are sold on dark web marketplaces for as little as $1, enabling fraud, loans, and account takeovers.</p>
+        <div class="why-stat">🔑 15M+ Identity Thefts/Year</div>
+      </div>
+
+      <div class="why-card animate-on-scroll">
+        <div class="why-icon">🌐</div>
+        <div class="why-card-title">National Security Threats</div>
+        <p class="why-card-text">State-sponsored hacking groups from Russia, China, Iran, and North Korea actively target government agencies, military systems, and election infrastructure. The SolarWinds attack compromised 18,000+ organizations including US federal agencies.</p>
+        <div class="why-stat">🚨 SolarWinds: 18,000+ Victims</div>
+      </div>
+
+      <div class="why-card animate-on-scroll">
+        <div class="why-icon">📊</div>
+        <div class="why-card-title">Data Privacy at Stake</div>
+        <p class="why-card-text">Your medical records, banking history, private messages, and location data are gold for attackers. Over <strong>5.9 billion records</strong> were exposed in 2024 alone. Once your data is out, it can never truly be taken back.</p>
+        <div class="why-stat">📁 5.9B Records Breached in 2024</div>
+      </div>
+
+      <div class="why-card animate-on-scroll">
+        <div class="why-icon">📈</div>
+        <div class="why-card-title">Exponential Growth of Threats</div>
+        <p class="why-card-text">Cybercrime damages are projected to reach <strong>$10.5 trillion by 2025</strong>. AI is now weaponized for attack automation, deepfake fraud, and ultra-convincing phishing. The threat landscape evolves faster than most defenses can keep up.</p>
+        <div class="why-stat">📈 $10.5T Projected by 2025</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════ THREAT TYPES ═══════════════════ -->
+<section id="threats" class="section">
+  <div class="container">
+    <div class="section-label"><i class="fas fa-virus"></i> Threat Encyclopedia</div>
+    <h2 class="section-title">Know Your Adversaries</h2>
+    <p class="section-subtitle">Understanding attack vectors is the first step in defending against them. Click any card to learn more.</p>
+
+    <div class="threats-grid" id="threats-grid">
+      <!-- Ransomware -->
+      <div class="threat-card animate-on-scroll" onclick="toggleThreat(this)" id="threat-ransomware">
+        <div class="threat-card-header">
+          <div class="threat-icon-wrap" style="background:rgba(255,51,85,0.1);border:1px solid rgba(255,51,85,0.25);">🔒</div>
+          <span class="threat-expand-hint">[ CLICK TO EXPAND ]</span>
+        </div>
+        <div class="threat-card-body">
+          <div class="threat-top" style="margin-bottom:8px;">
+            <span class="tag tag-red">Critical</span>
+          </div>
+          <div class="threat-name">RANSOMWARE</div>
+          <p class="threat-short">Malware that encrypts your files and demands payment — usually cryptocurrency — for the decryption key.</p>
+          <div class="threat-detail">
+            <p>Ransomware attacks follow a pattern: infection via phishing or exploit → lateral movement → data exfiltration → encryption of all reachable files → ransom demand. Modern ransomware groups operate like businesses with help desks and negotiation teams.</p>
+            <p style="margin-top:10px;">The average ransom demand in 2024 was <strong style="color:var(--red)">$2.73 million</strong>. Even paying doesn't guarantee you'll get your data back — only 65% of victims who pay recover all data.</p>
+            <div class="threat-examples">
+              <span class="threat-example-tag">WannaCry (2017)</span>
+              <span class="threat-example-tag">NotPetya (2017)</span>
+              <span class="threat-example-tag">LockBit</span>
+              <span class="threat-example-tag">ALPHV/BlackCat</span>
+              <span class="threat-example-tag">Cl0p</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Phishing -->
+      <div class="threat-card animate-on-scroll" onclick="toggleThreat(this)" id="threat-phishing">
+        <div class="threat-card-header">
+          <div class="threat-icon-wrap" style="background:rgba(255,149,0,0.1);border:1px solid rgba(255,149,0,0.25);">🎣</div>
+          <span class="threat-expand-hint">[ CLICK TO EXPAND ]</span>
+        </div>
+        <div class="threat-card-body">
+          <div class="threat-top" style="margin-bottom:8px;">
+            <span class="tag tag-orange">High</span>
+          </div>
+          <div class="threat-name">PHISHING</div>
+          <p class="threat-short">Deceptive emails, messages, or sites that trick users into revealing credentials, installing malware, or sending money.</p>
+          <div class="threat-detail">
+            <p>Phishing is the #1 initial attack vector — responsible for 90% of data breaches. Modern spear-phishing uses AI to craft hyper-personalized messages using your LinkedIn, social media, and public data. Business Email Compromise (BEC) alone caused $2.9B in losses in 2023.</p>
+            <p style="margin-top:10px;">Tactics include: credential harvesting pages, fake invoice scams, executive impersonation, QR code phishing (quishing), and voice phishing (vishing).</p>
+            <div class="threat-examples">
+              <span class="threat-example-tag">Spear Phishing</span>
+              <span class="threat-example-tag">BEC/CEO Fraud</span>
+              <span class="threat-example-tag">Smishing</span>
+              <span class="threat-example-tag">Vishing</span>
+              <span class="threat-example-tag">Quishing</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- DDoS -->
+      <div class="threat-card animate-on-scroll" onclick="toggleThreat(this)" id="threat-ddos">
+        <div class="threat-card-header">
+          <div class="threat-icon-wrap" style="background:rgba(0,212,255,0.1);border:1px solid rgba(0,212,255,0.25);">💥</div>
+          <span class="threat-expand-hint">[ CLICK TO EXPAND ]</span>
+        </div>
+        <div class="threat-card-body">
+          <div class="threat-top" style="margin-bottom:8px;">
+            <span class="tag tag-blue">High</span>
+          </div>
+          <div class="threat-name">DDOS ATTACKS</div>
+          <p class="threat-short">Distributed Denial of Service — flooding systems with traffic from thousands of hijacked machines until they crash.</p>
+          <div class="threat-detail">
+            <p>DDoS attacks use botnets of compromised devices — including IoT devices like routers and cameras — to overwhelm targets with traffic. They're used for extortion, hacktivism, or as a distraction while attackers perform a real breach.</p>
+            <p style="margin-top:10px;">The largest recorded DDoS attack hit <strong style="color:var(--blue)">3.47 Tbps</strong> (Microsoft, 2021). Modern DDoS can take out entire internet regions. Cost to the victim: $218K per attack on average.</p>
+            <div class="threat-examples">
+              <span class="threat-example-tag">Volumetric Floods</span>
+              <span class="threat-example-tag">Protocol Attacks</span>
+              <span class="threat-example-tag">Mirai Botnet</span>
+              <span class="threat-example-tag">Slowloris</span>
+              <span class="threat-example-tag">Amplification</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Zero-Day -->
+      <div class="threat-card animate-on-scroll" onclick="toggleThreat(this)" id="threat-zeroday">
+        <div class="threat-card-header">
+          <div class="threat-icon-wrap" style="background:rgba(168,85,247,0.1);border:1px solid rgba(168,85,247,0.25);">🎯</div>
+          <span class="threat-expand-hint">[ CLICK TO EXPAND ]</span>
+        </div>
+        <div class="threat-card-body">
+          <div class="threat-top" style="margin-bottom:8px;">
+            <span class="tag tag-purple">Critical</span>
+          </div>
+          <div class="threat-name">ZERO-DAY EXPLOITS</div>
+          <p class="threat-short">Attacks exploiting software vulnerabilities unknown to the vendor — no patch exists, no defense is ready.</p>
+          <div class="threat-detail">
+            <p>Zero-days are the most dangerous class of vulnerability. Before the vendor knows the bug exists, attackers can exploit it freely. These are sold on dark web markets for $100K–$2.5M+. Nation-state actors stockpile them as digital weapons.</p>
+            <p style="margin-top:10px;">The Stuxnet worm used 4 zero-days simultaneously. The Pegasus spyware used iOS zero-days to silently infiltrate iPhones. Zero-click exploits don't even require the victim to do anything.</p>
+            <div class="threat-examples">
+              <span class="threat-example-tag">Stuxnet</span>
+              <span class="threat-example-tag">Pegasus Spyware</span>
+              <span class="threat-example-tag">EternalBlue</span>
+              <span class="threat-example-tag">Log4Shell</span>
+              <span class="threat-example-tag">ProxyLogon</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Supply Chain -->
+      <div class="threat-card animate-on-scroll" onclick="toggleThreat(this)" id="threat-supply">
+        <div class="threat-card-header">
+          <div class="threat-icon-wrap" style="background:rgba(0,255,136,0.08);border:1px solid var(--border);">⛓</div>
+          <span class="threat-expand-hint">[ CLICK TO EXPAND ]</span>
+        </div>
+        <div class="threat-card-body">
+          <div class="threat-top" style="margin-bottom:8px;">
+            <span class="tag tag-green">High</span>
+          </div>
+          <div class="threat-name">SUPPLY CHAIN ATTACKS</div>
+          <p class="threat-short">Compromising a trusted software vendor or service to infect thousands of downstream customers at once.</p>
+          <div class="threat-detail">
+            <p>Instead of attacking you directly, threat actors target the software or hardware you trust. By injecting malicious code into a legitimate update, they can infect every customer simultaneously. The attack surface is your entire supply chain — not just your perimeter.</p>
+            <p style="margin-top:10px;">SolarWinds Orion updates reached 18,000 organizations including Pentagon, Microsoft, and FireEye. The XZ Utils backdoor (2024) nearly compromised millions of Linux servers worldwide.</p>
+            <div class="threat-examples">
+              <span class="threat-example-tag">SolarWinds</span>
+              <span class="threat-example-tag">XZ Utils (2024)</span>
+              <span class="threat-example-tag">3CX Attack</span>
+              <span class="threat-example-tag">CCleaner</span>
+              <span class="threat-example-tag">ASUS LiveUpdate</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Social Engineering -->
+      <div class="threat-card animate-on-scroll" onclick="toggleThreat(this)" id="threat-social">
+        <div class="threat-card-header">
+          <div class="threat-icon-wrap" style="background:rgba(255,51,85,0.08);border:1px solid rgba(255,51,85,0.2);">🎭</div>
+          <span class="threat-expand-hint">[ CLICK TO EXPAND ]</span>
+        </div>
+        <div class="threat-card-body">
+          <div class="threat-top" style="margin-bottom:8px;">
+            <span class="tag tag-red">High</span>
+          </div>
+          <div class="threat-name">SOCIAL ENGINEERING</div>
+          <p class="threat-short">Manipulating people — not machines — through psychological tricks, impersonation, and deception to gain access.</p>
+          <div class="threat-detail">
+            <p>Humans are the weakest link in cybersecurity. Social engineers exploit trust, authority, urgency, and fear. They might call an employee posing as IT support, or impersonate the CEO in urgent wire transfer requests. No technical skill required — just psychology.</p>
+            <p style="margin-top:10px;">The Twitter hack (2020) was entirely social engineering — attackers called employees pretending to be IT, gaining admin access to tweet from Obama, Musk, and Biden's accounts.</p>
+            <div class="threat-examples">
+              <span class="threat-example-tag">Pretexting</span>
+              <span class="threat-example-tag">Baiting</span>
+              <span class="threat-example-tag">Quid Pro Quo</span>
+              <span class="threat-example-tag">Tailgating</span>
+              <span class="threat-example-tag">Twitter 2020</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════ SAFETY TIPS ═══════════════════ -->
+<section id="safety" class="section">
+  <div class="container">
+    <div class="section-label"><i class="fas fa-shield-alt"></i> Defense Guide</div>
+    <h2 class="section-title glow-text">How to Stay Safe</h2>
+    <p class="section-subtitle">Practical steps that dramatically reduce your attack surface. Check them off as you implement them.</p>
+
+    <div class="safety-grid">
+      <div>
+        <p class="safety-intro">
+          You don't need to be a security expert to dramatically reduce your risk. These steps, if followed, eliminate the vast majority of common attack vectors targeting individuals and organizations.
+        </p>
+        <div class="checklist" id="checklist">
+          <div class="check-item" onclick="toggleCheck(this)" id="chk-mfa">
+            <div class="check-box">✓</div>
+            <div class="check-content">
+              <div class="check-title">Enable Multi-Factor Authentication (MFA)</div>
+              <div class="check-desc">Add a second layer of verification (authenticator app, hardware key) to all critical accounts. MFA blocks 99.9% of automated attacks.</div>
+            </div>
+          </div>
+          <div class="check-item" onclick="toggleCheck(this)" id="chk-passwords">
+            <div class="check-box">✓</div>
+            <div class="check-content">
+              <div class="check-title">Use a Password Manager</div>
+              <div class="check-desc">Generate unique 20+ character passwords for every account. Never reuse passwords. Use Bitwarden, 1Password, or KeePassXC.</div>
+            </div>
+          </div>
+          <div class="check-item" onclick="toggleCheck(this)" id="chk-updates">
+            <div class="check-box">✓</div>
+            <div class="check-content">
+              <div class="check-title">Keep Software Updated</div>
+              <div class="check-desc">Patches fix known vulnerabilities attackers actively exploit. Enable auto-updates for OS, browsers, and apps. Don't delay security patches.</div>
+            </div>
+          </div>
+          <div class="check-item" onclick="toggleCheck(this)" id="chk-phishing">
+            <div class="check-box">✓</div>
+            <div class="check-content">
+              <div class="check-title">Verify Before You Click</div>
+              <div class="check-desc">Hover over links, check sender addresses, and be suspicious of urgency. When in doubt, navigate directly to a site — never use links from emails.</div>
+            </div>
+          </div>
+          <div class="check-item" onclick="toggleCheck(this)" id="chk-backup">
+            <div class="check-box">✓</div>
+            <div class="check-content">
+              <div class="check-title">Maintain Offline Backups</div>
+              <div class="check-desc">Follow the 3-2-1 rule: 3 copies, 2 different media, 1 offsite. This is your only guaranteed defense against ransomware — restore, don't pay.</div>
+            </div>
+          </div>
+          <div class="check-item" onclick="toggleCheck(this)" id="chk-vpn">
+            <div class="check-box">✓</div>
+            <div class="check-content">
+              <div class="check-title">Use VPN on Public Networks</div>
+              <div class="check-desc">Public Wi-Fi is a prime hunting ground for man-in-the-middle attacks. A VPN encrypts your traffic and masks your IP from snoopers.</div>
+            </div>
+          </div>
+          <div class="check-item" onclick="toggleCheck(this)" id="chk-email">
+            <div class="check-box">✓</div>
+            <div class="check-content">
+              <div class="check-title">Use Encrypted Email & Messaging</div>
+              <div class="check-desc">Signal for messaging, ProtonMail or Tutanota for email. End-to-end encryption ensures only you and your recipient can read messages.</div>
+            </div>
+          </div>
+          <div class="check-item" onclick="toggleCheck(this)" id="chk-privacy">
+            <div class="check-box">✓</div>
+            <div class="check-content">
+              <div class="check-title">Minimize Your Digital Footprint</div>
+              <div class="check-desc">Review app permissions, use privacy-focused browsers (Firefox+uBlock Origin), opt out of data brokers, and limit what you share publicly.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="safety-visual">
+        <div class="cyber-score-card">
+          <div class="stat-card-title" style="justify-content:center;margin-bottom:20px;font-size:0.75rem;">
+            <i class="fas fa-shield-alt" style="color:var(--green);"></i>
+            YOUR SECURITY SCORE
+          </div>
+          <div class="score-ring-wrap">
+            <svg class="score-ring-svg" viewBox="0 0 160 160" width="160" height="160">
+              <circle class="score-ring-track" cx="80" cy="80" r="70"/>
+              <circle class="score-ring-fill" id="score-ring" cx="80" cy="80" r="70"/>
+            </svg>
+            <div class="score-label">
+              <div class="score-num" id="score-number">0</div>
+              <div class="score-pct">/ 100</div>
+            </div>
+          </div>
+          <div class="score-title" id="score-title">Check your boxes</div>
+          <div class="score-sub" id="score-sub">Complete the checklist to see your score</div>
+          <div style="margin-top:20px;padding-top:20px;border-top:1px solid var(--border);">
+            <div style="font-family:var(--font-mono);font-size:0.7rem;color:var(--text-secondary);margin-bottom:8px;">TIPS COMPLETED</div>
+            <div style="font-family:var(--font-display);font-size:1.4rem;font-weight:900;color:var(--green);" id="score-fraction">0/8</div>
+          </div>
+        </div>
+
+        <div class="stat-card" style="margin-top:16px;">
+          <div class="stat-card-title"><i class="fas fa-link"></i> Useful Resources</div>
+          <div style="display:flex;flex-direction:column;gap:8px;margin-top:4px;">
+            <a href="https://haveibeenpwned.com" target="_blank" rel="noopener" style="font-size:0.83rem;color:var(--blue);display:flex;align-items:center;gap:6px;">
+              <i class="fas fa-search"></i> Have I Been Pwned?
+            </a>
+            <a href="https://www.cisa.gov" target="_blank" rel="noopener" style="font-size:0.83rem;color:var(--blue);display:flex;align-items:center;gap:6px;">
+              <i class="fas fa-flag"></i> CISA.gov
+            </a>
+            <a href="https://owasp.org" target="_blank" rel="noopener" style="font-size:0.83rem;color:var(--blue);display:flex;align-items:center;gap:6px;">
+              <i class="fas fa-globe"></i> OWASP Foundation
+            </a>
+            <a href="https://nvd.nist.gov" target="_blank" rel="noopener" style="font-size:0.83rem;color:var(--blue);display:flex;align-items:center;gap:6px;">
+              <i class="fas fa-database"></i> NIST NVD
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════ NEWS / CVE FEED ═══════════════════ -->
+<section id="cve-section" class="section">
+  <div class="container">
+    <div class="section-label"><i class="fas fa-bug"></i> CISA Known Exploited</div>
+    <h2 class="section-title">Active Vulnerabilities</h2>
+    <p class="section-subtitle">Real vulnerabilities currently being exploited in the wild, sourced from CISA's official Known Exploited Vulnerabilities catalog.</p>
+
+    <div class="cve-grid" id="cve-grid">
+      <div class="cve-loading">
+        <i class="fas fa-circle-notch fa-spin" style="color:var(--red);margin-right:8px;"></i>
+        Fetching from CISA vulnerability database...
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════ NEWS ═══════════════════ -->
+<section id="news" class="section">
+  <div class="container">
+    <div class="section-label"><i class="fas fa-newspaper"></i> Threat Intelligence</div>
+    <h2 class="section-title glow-text">Latest Cyber News</h2>
+    <p class="section-subtitle">Breaking cybersecurity news and alerts from top security organizations worldwide.</p>
+
+    <div class="news-grid" id="news-grid">
+      <div class="news-loading" style="grid-column:1/-1;">
+        <i class="fas fa-circle-notch fa-spin" style="color:var(--blue);margin-right:8px;"></i>
+        Loading latest cybersecurity news...
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════ TIMELINE ═══════════════════ -->
+<section id="timeline" class="section">
+  <div class="container">
+    <div class="section-label"><i class="fas fa-history"></i> History</div>
+    <h2 class="section-title">Major Cyberattacks Timeline</h2>
+    <p class="section-subtitle">The most consequential breaches and cyberattacks in history — each one changed the security landscape forever.</p>
+
+    <div class="timeline-track">
+      <div class="timeline-item animate-on-scroll">
+        <div class="tl-year">2013</div>
+        <div class="tl-dot-wrap"><div class="tl-dot"></div></div>
+        <div class="tl-card">
+          <div class="tl-card-header">
+            <span class="tl-name">Yahoo Data Breach</span>
+            <span class="tag tag-red">Credential Theft</span>
+          </div>
+          <p class="tl-desc">All 3 billion Yahoo accounts were compromised in what became the largest data breach in history. Stolen data included names, emails, phone numbers, and hashed passwords — not discovered until 2016.</p>
+          <div class="tl-impact"><i class="fas fa-exclamation-triangle"></i> 3 Billion accounts exposed · $350M deduction in Verizon acquisition</div>
+        </div>
+      </div>
+
+      <div class="timeline-item animate-on-scroll">
+        <div class="tl-year">2017</div>
+        <div class="tl-dot-wrap"><div class="tl-dot red"></div></div>
+        <div class="tl-card">
+          <div class="tl-card-header">
+            <span class="tl-name">WannaCry Ransomware</span>
+            <span class="tag tag-red">Ransomware</span>
+          </div>
+          <p class="tl-desc">WannaCry exploited the NSA-developed EternalBlue exploit, spreading to 200,000+ computers across 150 countries in 4 days. The UK's NHS was crippled — surgeries cancelled, ambulances rerouted. Total damages: $4–8 billion.</p>
+          <div class="tl-impact"><i class="fas fa-exclamation-triangle"></i> $4–8B damages · 150 countries · NHS crisis</div>
+        </div>
+      </div>
+
+      <div class="timeline-item animate-on-scroll">
+        <div class="tl-year">2017</div>
+        <div class="tl-dot-wrap"><div class="tl-dot red"></div></div>
+        <div class="tl-card">
+          <div class="tl-card-header">
+            <span class="tl-name">NotPetya</span>
+            <span class="tag tag-red">Destructive Wiper</span>
+            <span class="tag tag-purple">Nation-State</span>
+          </div>
+          <p class="tl-desc">Disguised as ransomware but actually a nation-state cyberweapon (attributed to Russia's GRU), NotPetya devastated global shipping giant Maersk, pharma company Merck, and caused $10B+ in damages. It spread via a Ukrainian accounting software update.</p>
+          <div class="tl-impact"><i class="fas fa-exclamation-triangle"></i> $10B+ damages · Most costly cyberattack ever</div>
+        </div>
+      </div>
+
+      <div class="timeline-item animate-on-scroll">
+        <div class="tl-year">2020</div>
+        <div class="tl-dot-wrap"><div class="tl-dot blue"></div></div>
+        <div class="tl-card">
+          <div class="tl-card-header">
+            <span class="tl-name">SolarWinds Supply Chain Attack</span>
+            <span class="tag tag-purple">Supply Chain</span>
+            <span class="tag tag-blue">Nation-State (Russia)</span>
+          </div>
+          <p class="tl-desc">Russian SVR hackers injected a backdoor into SolarWinds Orion software updates, reaching 18,000+ customers including the Pentagon, Treasury, Homeland Security, Microsoft, and FireEye. Undetected for 9 months.</p>
+          <div class="tl-impact"><i class="fas fa-exclamation-triangle"></i> 18,000+ organizations · US Government agencies compromised</div>
+        </div>
+      </div>
+
+      <div class="timeline-item animate-on-scroll">
+        <div class="tl-year">2021</div>
+        <div class="tl-dot-wrap"><div class="tl-dot red"></div></div>
+        <div class="tl-card">
+          <div class="tl-card-header">
+            <span class="tl-name">Colonial Pipeline Ransomware</span>
+            <span class="tag tag-red">Ransomware</span>
+          </div>
+          <p class="tl-desc">DarkSide ransomware shut down the largest US fuel pipeline for 6 days, triggering fuel shortages and gas station panic across the Southeast US. Colonial paid $4.4M ransom. Entry point: a single compromised VPN password with no MFA.</p>
+          <div class="tl-impact"><i class="fas fa-exclamation-triangle"></i> $4.4M ransom · Fuel crisis · National emergency declared</div>
+        </div>
+      </div>
+
+      <div class="timeline-item animate-on-scroll">
+        <div class="tl-year">2023</div>
+        <div class="tl-dot-wrap"><div class="tl-dot red"></div></div>
+        <div class="tl-card">
+          <div class="tl-card-header">
+            <span class="tl-name">MOVEit Mass Exploitation</span>
+            <span class="tag tag-red">Zero-Day SQL Injection</span>
+          </div>
+          <p class="tl-desc">Cl0p ransomware gang exploited a zero-day in the MOVEit file transfer software, hitting 2,700+ organizations including the BBC, British Airways, Shell, and US federal agencies. Over 94 million individuals affected — making it the most impactful single vulnerability of 2023.</p>
+          <div class="tl-impact"><i class="fas fa-exclamation-triangle"></i> 94M+ affected · 2,700 organizations · $15B+ damages</div>
+        </div>
+      </div>
+
+      <div class="timeline-item animate-on-scroll">
+        <div class="tl-year">2024</div>
+        <div class="tl-dot-wrap"><div class="tl-dot red"></div></div>
+        <div class="tl-card">
+          <div class="tl-card-header">
+            <span class="tl-name">Change Healthcare (UnitedHealth)</span>
+            <span class="tag tag-red">Ransomware</span>
+          </div>
+          <p class="tl-desc">ALPHV/BlackCat ransomware crippled Change Healthcare, the largest US health payment processor, for weeks. Pharmacies couldn't fill prescriptions, hospitals couldn't verify insurance. UnitedHealth paid $22M ransom. 100+ million patient records stolen — the largest healthcare data breach in US history.</p>
+          <div class="tl-impact"><i class="fas fa-exclamation-triangle"></i> $22M ransom · 100M+ patient records · Healthcare crisis</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════ FOOTER ═══════════════════ -->
+<footer id="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="nav-logo" style="margin-bottom:8px;">
+          <div class="shield-icon">🛡</div>
+          CYBERWATCH
+        </div>
+        <p>A real-time cybersecurity intelligence dashboard. Stay informed, stay protected. Data sourced from CISA, NIST NVD, and global threat intelligence networks.</p>
+      </div>
+      <div>
+        <div class="footer-col-title">Sections</div>
+        <ul class="footer-links">
+          <li><a href="#live-feed">Live Attack Feed</a></li>
+          <li><a href="#why-cyber">Why Cybersecurity</a></li>
+          <li><a href="#threats">Threat Types</a></li>
+          <li><a href="#safety">Stay Safe</a></li>
+          <li><a href="#timeline">Attack History</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="footer-col-title">Official Sources</div>
+        <ul class="footer-links">
+          <li><a href="https://www.cisa.gov" target="_blank" rel="noopener">CISA.gov</a></li>
+          <li><a href="https://nvd.nist.gov" target="_blank" rel="noopener">NIST NVD</a></li>
+          <li><a href="https://owasp.org" target="_blank" rel="noopener">OWASP</a></li>
+          <li><a href="https://haveibeenpwned.com" target="_blank" rel="noopener">Have I Been Pwned</a></li>
+          <li><a href="https://www.europol.europa.eu/crime-areas/cybercrime" target="_blank" rel="noopener">Europol Cybercrime</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="footer-col-title">Learn More</div>
+        <ul class="footer-links">
+          <li><a href="https://cybersecurityventures.com" target="_blank" rel="noopener">Cybersecurity Ventures</a></li>
+          <li><a href="https://www.sans.org" target="_blank" rel="noopener">SANS Institute</a></li>
+          <li><a href="https://www.krebs onsecurity.com" target="_blank" rel="noopener">KrebsOnSecurity</a></li>
+          <li><a href="https://threatpost.com" target="_blank" rel="noopener">ThreatPost</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2024 CyberWatch · Educational purposes only</span>
+      <span>Data: CISA KEV + NIST NVD + Simulated Live Feed</span>
+      <span style="color:var(--green);">🛡 Stay Vigilant. Stay Safe.</span>
+    </div>
+  </div>
+</footer>
+
+<script src="main.js"></script>
+</body>
+</html>
